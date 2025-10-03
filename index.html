@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nelly - Énergéticienne Holistique</title>
+    <meta name="description" content="Soins énergétiques et harmonisation corps-esprit avec Nelly">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        harmony: {
+                            100: '#f0f9ff',
+                            200: '#e0f2fe',
+                            300: '#bae6fd',
+                            400: '#7dd3fc',
+                            500: '#38bdf8',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e'
+                        },
+                        earth: {
+                            100: '#f7fee7',
+                            200: '#ecfccb',
+                            300: '#d9f99d',
+                            400: '#bef264',
+                            500: '#a3e635',
+                            600: '#65a30d',
+                            700: '#4d7c0f',
+                            800: '#3f6212',
+                            900: '#365314'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Merriweather', 'serif'],
+                        sans: ['Poppins', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        .zen-background {
+            background-image: url('https://picsum.photos/1920/1080?random=11');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+        }
+        .zen-background::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.85);
+            z-index: 0;
+        }
+        .calendar-day {
+            transition: all 0.2s ease;
+        }
+        .calendar-day:hover:not(.disabled) {
+            background-color: #d9f99d;
+            transform: scale(1.05);
+        }
+        .calendar-day.selected {
+            background-color: #65a30d;
+            color: white;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .content-container {
+            position: relative;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-10">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="w-12 h-12 rounded-full bg-earth-300 flex items-center justify-center mr-3">
+                    <i class="fas fa-leaf text-earth-700 text-xl"></i>
+                </div>
+                <h1 class="text-2xl font-bold text-earth-800">Nelly</h1>
+            </div>
+            
+            <nav class="hidden md:flex space-x-8">
+                <a href="#accueil" class="text-earth-700 hover:text-earth-500 transition">Accueil</a>
+                <a href="#services" class="text-earth-700 hover:text-earth-500 transition">Services</a>
+                <a href="#calendrier" class="text-earth-700 hover:text-earth-500 transition">Prendre RDV</a>
+                <a href="#temoignages" class="text-earth-700 hover:text-earth-500 transition">Témoignages</a>
+                <a href="#contact" class="text-earth-700 hover:text-earth-500 transition">Contact</a>
+            </nav>
+            
+            <button class="md:hidden text-earth-700">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="py-16 md:py-24 zen-background">
+        <div class="content-container container mx-auto px-4 flex flex-col items-center text-center">
+            <div class="max-w-3xl">
+                <h2 class="text-4xl md:text-5xl font-bold text-earth-800 mb-6 font-serif">Harmonisation Énergétique</h2>
+                <p class="text-lg text-gray-700 mb-8">
+                    Rééquilibrez votre énergie vitale et retrouvez l'harmonie entre corps et esprit. 
+                    Des soins holistiques pour votre bien-être global.
+                </p>
+                <a href="#calendrier" class="bg-earth-500 hover:bg-earth-600 text-white font-medium py-3 px-8 rounded-full transition inline-block">
+                    Prendre rendez-vous
+                </a>
+            </div>
+            
+            <div class="mt-16">
+                <div class="relative">
+                    <div class="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-white shadow-xl">
+                        <img 
+                            src="https://picsum.photos/400?random=5" 
+                            alt="Nelly, énergéticienne" 
+                            class="w-full h-full object-cover"
+                            loading="lazy"
+                        >
+                    </div>
+                    <div class="absolute -bottom-4 bg-earth-500 text-white py-2 px-6 rounded-full shadow-lg">
+                        <span>Énergéticienne depuis 1 an</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 bg-white">
+        <div class="content-container container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-earth-800 mb-16 font-serif">Mes services</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="bg-earth-50 rounded-2xl p-8 shadow-md hover:shadow-lg transition">
+                    <div class="w-16 h-16 rounded-full bg-earth-200 flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-hands text-earth-700 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-earth-800 mb-3">Rééquilibrage énergétique</h3>
+                    <p class="text-gray-700 mb-4">
+                        Harmonisation des centres énergétiques pour retrouver vitalité et équilibre intérieur.
+                    </p>
+                    <span class="text-earth-600 font-medium">60 min - 80€</span>
+                </div>
+                
+                <div class="bg-earth-50 rounded-2xl p-8 shadow-md hover:shadow-lg transition">
+                    <div class="w-16 h-16 rounded-full bg-earth-200 flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-spa text-earth-700 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-earth-800 mb-3">Soin des méridiens</h3>
+                    <p class="text-gray-700 mb-4">
+                        Libération des blocages énergétiques le long des trajets méridiens pour une circulation optimale.
+                    </p>
+                    <span class="text-earth-600 font-medium">45 min - 65€</span>
+                </div>
+                
+                <div class="bg-earth-50 rounded-2xl p-8 shadow-md hover:shadow-lg transition">
+                    <div class="w-16 h-16 rounded-full bg-earth-200 flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-seedling text-earth-700 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-earth-800 mb-3">Harmonisation chakras</h3>
+                    <p class="text-gray-700 mb-4">
+                        Nettoyage et rééquilibrage des 7 centres énergétiques principaux pour un alignement parfait.
+                    </p>
+                    <span class="text-earth-600 font-medium">60 min - 75€</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="calendrier" class="py-16 bg-earth-100">
+        <div class="content-container container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-earth-800 mb-4 font-serif">Prendre rendez-vous</h2>
+            <p class="text-gray-700 max-w-2xl mx-auto mb-12">
+                Sélectionnez une date et un créneau pour votre séance énergétique. 
+                Les consultations se déroulent en présentiel ou à distance.
+            </p>
+            
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden max-w-4xl mx-auto">
+                <div class="flex flex-col md:flex-row">
+                    <!-- Calendar -->
+                    <div class="md:w-1/2 p-8 border-r border-earth-200">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-xl font-bold text-earth-800">Calendrier</h3>
+                            <div class="flex space-x-2">
+                                <button id="prev-month" class="w-8 h-8 rounded-full bg-earth-100 hover:bg-earth-200 transition">
+                                    <i class="fas fa-chevron-left text-earth-700"></i>
+                                </button>
+                                <button id="next-month" class="w-8 h-8 rounded-full bg-earth-100 hover:bg-earth-200 transition">
+                                    <i class="fas fa-chevron-right text-earth-700"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div id="current-month" class="text-lg font-medium text-earth-700 mb-4">Juillet 2024</div>
+                        
+                        <div class="grid grid-cols-7 gap-2 mb-4">
+                            <div class="text-center text-sm text-earth-600 py-2">Lun</div>
+                            <div class="text-center text-sm text-earth-600 py-2">Mar</div>
+                            <div class="text-center text-sm text-earth-600 py-2">Mer</div>
+                            <div class="text-center text-sm text-earth-600 py-2">Jeu</div>
+                            <div class="text-center text-sm text-earth-600 py-2">Ven</div>
+                            <div class="text-center text-sm text-earth-600 py-2">Sam</div>
+                            <div class="text-center text-sm text-earth-600 py-2">Dim</div>
+                        </div>
+                        
+                        <div id="calendar-grid" class="grid grid-cols-7 gap-2">
+                            <!-- Calendar days will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <!-- Time Selection & Form -->
+                    <div class="md:w-1/2 p-8">
+                        <div id="time-selection" class="fade-in">
+                            <h3 class="text-xl font-bold text-earth-800 mb-4">Sélectionnez un créneau</h3>
+                            <p id="selected-date-display" class="text-gray-700 mb-6">Veuillez d'abord sélectionner une date</p>
+                            
+                            <div id="time-slots" class="grid grid-cols-2 gap-3 mb-8">
+                                <!-- Time slots will be populated by JavaScript -->
+                            </div>
+                            
+                            <form id="booking-form" class="fade-in">
+                                <div class="mb-4">
+                                    <label class="block text-gray-700 mb-2 text-left" for="name">Nom complet</label>
+                                    <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-earth-500">
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <label class="block text-gray-700 mb-2 text-left" for="email">Email</label>
+                                    <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-earth-500">
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <label class="block text-gray-700 mb-2 text-left" for="phone">Téléphone</label>
+                                    <input type="tel" id="phone" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-earth-500">
+                                </div>
+                                
+                                <div class="mb-6">
+                                    <label class="block text-gray-700 mb-2 text-left" for="service">Type de séance</label>
+                                    <select id="service" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-earth-500">
+                                        <option value="energie">Rééquilibrage énergétique (60 min - 80€)</option>
+                                        <option value="meridiens">Soin des méridiens (45 min - 65€)</option>
+                                        <option value="chakras">Harmonisation chakras (60 min - 75€)</option>
+                                    </select>
+                                </div>
+                                
+                                <button type="submit" class="w-full bg-earth-500 hover:bg-earth-600 text-white font-medium py-3 px-4 rounded-lg transition">
+                                    Confirmer le rendez-vous
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="temoignages" class="py-16 bg-white">
+        <div class="content-container container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-earth-800 mb-16 font-serif">Témoignages</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="bg-earth-50 p-6 rounded-2xl">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                            <img 
+                                src="https://picsum.photos/100?random=6" 
+                                alt="Client satisfait" 
+                                class="w-full h-full object-cover"
+                                loading="lazy"
+                            >
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-earth-800">Marie L.</h4>
+                            <div class="flex text-amber-400 justify-center">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">
+                        "Après ma séance avec Nelly, j'ai ressenti un profond apaisement et une énergie renouvelée. 
+                        Son approche holistique est vraiment transformatrice."
+                    </p>
+                </div>
+                
+                <div class="bg-earth-50 p-6 rounded-2xl">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                            <img 
+                                src="https://picsum.photos/100?random=7" 
+                                alt="Client satisfait" 
+                                class="w-full h-full object-cover"
+                                loading="lazy"
+                            >
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-earth-800">Thomas R.</h4>
+                            <div class="flex text-amber-400 justify-center">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">
+                        "Le soin énergétique a libéré des tensions que je portais depuis des années. 
+                        Nelly a un don pour sentir les blocages et les libérer en douceur."
+                    </p>
+                </div>
+                
+                <div class="bg-earth-50 p-6 rounded-2xl">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                            <img 
+                                src="https://picsum.photos/100?random=8" 
+                                alt="Client satisfait" 
+                                class="w-full h-full object-cover"
+                                loading="lazy"
+                            >
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-earth-800">Sophie D.</h4>
+                            <div class="flex text-amber-400 justify-center">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">
+                        "L'harmonisation des chakras a été une révélation. Je me sens alignée et centrée depuis ma séance. 
+                        Merci Nelly pour ce travail subtil et profond."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-16 bg-earth-800 text-white">
+        <div class="content-container container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-6 font-serif">Contact</h2>
+            <p class="text-earth-200 max-w-2xl mx-auto mb-12">
+                Vous avez des questions sur les soins énergétiques ? Contactez-moi par email ou téléphone.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Coordonnées</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start justify-center">
+                            <i class="fas fa-envelope text-earth-400 mt-1 mr-3"></i>
+                            <span>contact@energie-nelly.com</span>
+                        </li>
+                        <li class="flex items-start justify-center">
+                            <i class="fas fa-phone-alt text-earth-400 mt-1 mr-3"></i>
+                            <span>+33 6 12 34 56 78</span>
+                        </li>
+                        <li class="flex items-start justify-center">
+                            <i class="fas fa-map-marker-alt text-earth-400 mt-1 mr-3"></i>
+                            <span>Consultations à distance ou en cabinet</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="mt-8">
+                        <h3 class="text-xl font-bold mb-4">Suivez-moi</h3>
+                        <div class="flex space-x-4 justify-center">
+                            <a href="#" class="w-10 h-10 rounded-full bg-earth-700 flex items-center justify-center hover:bg-earth-600 transition">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-earth-700 flex items-center justify-center hover:bg-earth-600 transition">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-earth-700 flex items-center justify-center hover:bg-earth-600 transition">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Envoyez un message</h3>
+                    <form>
+                        <div class="mb-4">
+                            <input type="text" placeholder="Votre nom" class="w-full px-4 py-2 bg-earth-700 border border-earth-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-earth-400 text-white placeholder-earth-300">
+                        </div>
+                        <div class="mb-4">
+                            <input type="email" placeholder="Votre email" class="w-full px-4 py-2 bg-earth-700 border border-earth-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-earth-400 text-white placeholder-earth-300">
+                        </div>
+                        <div class="mb-4">
+                            <textarea placeholder="Votre message" rows="4" class="w-full px-4 py-2 bg-earth-700 border border-earth-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-earth-400 text-white placeholder-earth-300"></textarea>
+                        </div>
+                        <button type="submit" class="bg-earth-500 hover:bg-earth-400 text-earth-900 font-medium py-3 px-6 rounded-lg transition">
+                            Envoyer
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-earth-400 py-8">
+        <div class="content-container container mx-auto px-4">
+            <div class="text-center">
+                <p>&copy; 2024 Nelly - Énergéticienne Holistique. Tous droits réservés.</p>
+                <p class="mt-2 text-sm">Les soins énergétiques ne remplacent pas un traitement médical.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Calendar functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Calendar data
+            const today = new Date();
+            let currentMonth = today.getMonth();
+            let currentYear = today.getFullYear();
+            let selectedDate = null;
+            
+            // Month names in French
+            const monthNames = [
+                "Janvier", "Février", "Mars", "Avril", "Mai", "Juin",
+                "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"
+            ];
+            
+            // Day names in French (short)
+            const dayNames = ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"];
+            
+            // Initialize calendar
+            function initCalendar() {
+                renderCalendar(currentMonth, currentYear);
+                setupEventListeners();
+            }
+            
+            // Render calendar for specific month/year
+            function renderCalendar(month, year) {
+                const calendarGrid = document.getElementById('calendar-grid');
+                const monthYearDisplay = document.getElementById('current-month');
+                
+                // Clear previous calendar
+                calendarGrid.innerHTML = '';
+                
+                // Set month/year display
+                monthYearDisplay.textContent = `${monthNames[month]} ${year}`;
+                
+                // Get first day of month
+                const firstDay = new Date(year, month, 1);
+                // Get last day of month
+                const lastDay = new Date(year, month + 1, 0);
+                // Get number of days in month
+                const daysInMonth = lastDay.getDate();
+                
+                // Get day of week for first day (0 = Sunday, 1 = Monday, etc.)
+                const firstDayOfWeek = firstDay.getDay();
+                
+                // Adjust for Monday as first day of week (French calendar)
+                const startingDay = firstDayOfWeek === 0 ? 6 : firstDayOfWeek - 1;
+                
+                // Previous month days
+                const prevMonthLastDay = new Date(year, month, 0).getDate();
+                
+                // Render days
+                let dayCount = 1;
+                let nextMonthDay = 1;
+                
+                for (let i = 0; i < 42; i++) { // 6 rows * 7 days
+                    const dayElement = document.createElement('div');
+                    dayElement.className = 'calendar-day text-center py-2 rounded-lg cursor-pointer';
+                    
+                    if (i < startingDay) {
+                        // Previous month
+                        const prevDate = prevMonthLastDay - startingDay + i + 1;
+                        dayElement.textContent = prevDate;
+                        dayElement.classList.add('text-gray-400', 'disabled');
+                    } else if (dayCount <= daysInMonth) {
+                        // Current month
+                        const currentDate = new Date(year, month, dayCount);
+                        dayElement.textContent = dayCount;
+                        dayElement.dataset.date = currentDate.toISOString().split('T')[0];
+                        
+                        // Today styling
+                        if (currentDate.toDateString() === today.toDateString()) {
+                            dayElement.classList.add('border-2', 'border-earth-500');
+                        }
+                        
+                        // Past dates
+                        if (currentDate < today) {
+                            dayElement.classList.add('text-gray-400', 'disabled');
+                        } else {
+                            dayElement.classList.add('hover:bg-earth-200');
+                        }
+                        
+                        dayCount++;
+                    } else {
+                        // Next month
+                        dayElement.textContent = nextMonthDay;
+                        dayElement.classList.add('text-gray-400', 'disabled');
+                        nextMonthDay++;
+                    }
+                    
+                    calendarGrid.appendChild(dayElement);
+                }
+            }
+            
+            // Setup event listeners
+            function setupEventListeners() {
+                // Previous month button
+                document.getElementById('prev-month').addEventListener('click', function() {
+                    currentMonth--;
+                    if (currentMonth < 0) {
+                        currentMonth = 11;
+                        currentYear--;
+                    }
+                    renderCalendar(currentMonth, currentYear);
+                });
+                
+                // Next month button
+                document.getElementById('next-month').addEventListener('click', function() {
+                    currentMonth++;
+                    if (currentMonth > 11) {
+                        currentMonth = 0;
+                        currentYear++;
+                    }
+                    renderCalendar(currentMonth, currentYear);
+                });
+                
+                // Day selection
+                document.getElementById('calendar-grid').addEventListener('click', function(e) {
+                    const dayElement = e.target.closest('.calendar-day');
+                    if (!dayElement || dayElement.classList.contains('disabled')) return;
+                    
+                    // Remove previous selection
+                    const prevSelected = document.querySelector('.calendar-day.selected');
+                    if (prevSelected) prevSelected.classList.remove('selected');
+                    
+                    // Set new selection
+                    dayElement.classList.add('selected');
+                    selectedDate = dayElement.dataset.date;
+                    
+                    // Update display
+                    const dateObj = new Date(selectedDate);
+                    const formattedDate = `${dateObj.getDate()} ${monthNames[dateObj.getMonth()]} ${dateObj.getFullYear()}`;
+                    document.getElementById('selected-date-display').textContent = `Vous avez choisi le ${formattedDate}`;
+                    
+                    // Generate time slots
+                    generateTimeSlots();
+                });
+                
+                // Booking form submission
+                document.getElementById('booking-form').addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    if (!selectedDate) {
+                        alert('Veuillez sélectionner une date et un créneau');
+                        return;
+                    }
+                    
+                    // Get form values
+                    const name = document.getElementById('name').value;
+                    const email = document.getElementById('email').value;
+                    const service = document.getElementById('service').value;
+                    
+                    if (!name || !email) {
+                        alert('Veuillez remplir tous les champs obligatoires');
+                        return;
+                    }
+                    
+                    // In a real app, this would send to a server
+                    alert(`Merci ${name} ! Votre rendez-vous avec Nelly a été pris avec succès. Un email de confirmation a été envoyé à ${email}`);
+                    
+                    // Reset form
+                    this.reset();
+                    document.querySelector('.calendar-day.selected')?.classList.remove('selected');
+                    document.getElementById('selected-date-display').textContent = 'Veuillez d\'abord sélectionner une date';
+                    document.getElementById('time-slots').innerHTML = '';
+                    selectedDate = null;
+                });
+            }
+            
+            // Generate time slots
+            function generateTimeSlots() {
+                const timeSlotsContainer = document.getElementById('time-slots');
+                timeSlotsContainer.innerHTML = '';
+                
+                // Available time slots (in a real app, this would come from a database)
+                const availableSlots = [
+                    '09:00', '10:30', '12:00', 
+                    '14:00', '15:30', '17:00'
+                ];
+                
+                availableSlots.forEach(slot => {
+                    const slotElement = document.createElement('button');
+                    slotElement.type = 'button';
+                    slotElement.className = 'bg-earth-200 hover:bg-earth-300 text-earth-800 py-2 rounded-lg transition';
+                    slotElement.textContent = slot;
+                    slotElement.dataset.time = slot;
+                    
+                    slotElement.addEventListener('click', function() {
+                        // Remove previous selection
+                        const prevSelected = document.querySelector('#time-slots button.bg-earth-500');
+                        if (prevSelected) prevSelected.classList.replace('bg-earth-500', 'bg-earth-200');
+                        
+                        // Set new selection
+                        this.classList.replace('bg-earth-200', 'bg-earth-500');
+                        this.classList.add('text-white');
+                    });
+                    
+                    timeSlotsContainer.appendChild(slotElement);
+                });
+            }
+            
+            // Initialize the calendar
+            initCalendar();
+        });
+    </script>
+</body>
+</html>
